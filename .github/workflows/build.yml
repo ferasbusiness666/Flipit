@@ -24,6 +24,14 @@ jobs:
           cargo build --release
           "flipit.exe: {0:N2} MB" -f ((Get-Item target\release\flipit.exe).Length / 1MB) >> $env:GITHUB_STEP_SUMMARY
 
+      - name: Check OpenGL is not loaded at startup
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $dumpbin = (Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe")[0].FullName
+          $deps = (& $dumpbin /dependents target\release\flipit.exe) -join "`n"
+          $deps
+          if (($deps -split 'delay load dependencies')[0] -match '(?i)opengl32') { throw "opengl32.dll is a startup import" }
+
       - name: Smoke test (menu registration)
         run: |
           $exe = (Resolve-Path target\release\flipit.exe).Path

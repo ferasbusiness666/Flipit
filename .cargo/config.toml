@@ -1,3 +1,8 @@
-# One standalone exe: link the C runtime statically (no VC++ redistributable needed).
 [target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static"]
+rustflags = [
+    # One standalone exe: link the C runtime statically (no VC++ redistributable needed).
+    "-C", "target-feature=+crt-static",
+    # glutin links OpenGL directly; load it only when a window opens, never on quick converts.
+    "-C", "link-arg=/DELAYLOAD:opengl32.dll",
+    "-C", "link-arg=delayimp.lib",
+]

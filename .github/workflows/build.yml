@@ -1,0 +1,75 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write # to publish releases on v* tags
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test
+
+      - name: Build
+        run: |
+          cargo build --release
+          "flipit.exe: {0:N2} MB" -f ((Get-Item target\release\flipit.exe).Length / 1MB) >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Smoke test (menu registration)
+        run: |
+          $exe = (Resolve-Path target\release\flipit.exe).Path
+          $key = "HKCU\Software\Classes\SystemFileAssociations\.png\shell\Flipit"
+          if ((Start-Process $exe -ArgumentList '--register' -Wait -PassThru).ExitCode) { throw "--register failed" }
+          reg query $key /s
+          if (reg query "$key\shell" | Select-String -Pattern '-png\s*$') { throw "'to PNG' offered on a .png" }
+          if ((Start-Process $exe -ArgumentList '--unregister' -Wait -PassThru).ExitCode) { throw "--unregister failed" }
+          reg query $key 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "menu still registered" }
+          $global:LASTEXITCODE = 0
+
+      - name: Smoke test (20 files selected at once)
+        run: |
+          $exe = (Resolve-Path target\release\flipit.exe).Path
+          $dir = New-Item -ItemType Directory "$env:RUNNER_TEMP\flipit-smoke"
+          Add-Type -AssemblyName System.Drawing
+          $bmp = New-Object System.Drawing.Bitmap 64, 64
+          1..20 | ForEach-Object { $bmp.Save("$dir\img$_.png", [System.Drawing.Imaging.ImageFormat]::Png) }
+          # Like Explorer: one process per file, all started at once.
+          $procs = 1..20 | ForEach-Object { Start-Process $exe -ArgumentList '--to', 'jpg', "`"$dir\img$_.png`"" -PassThru }
+          $procs | Wait-Process -Timeout 120
+          $n = (Get-ChildItem "$dir\*.jpg").Count
+          if ($n -ne 20) { throw "expected 20 JPGs, got $n" }
+
+      - name: Installer
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].version
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            choco install nsis -y --no-progress
+            $env:Path += ";${env:ProgramFiles(x86)}\NSIS"
+          }
+          makensis /DVERSION=$version installer\flipit.nsi
+          if ($LASTEXITCODE) { throw "makensis failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flipit
+          path: |
+            target/release/flipit.exe
+            target/Flipit-Setup-*.exe
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/release/flipit.exe
+            target/Flipit-Setup-*.exe

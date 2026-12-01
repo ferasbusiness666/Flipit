@@ -1,0 +1,45 @@
+Flipit License
+
+Copyright (c) 2026 Feras Hania. All rights reserved.
+
+Flipit's source code is public so that people can read it, learn from it and
+help improve Flipit. It is NOT open source.
+
+YOU MAY:
+
+1. Download, install and use Flipit for free, for any purpose, including at
+   work.
+2. Read and study the source code.
+3. Fork this repository on GitHub, and change and build it on your own
+   computer, only to prepare a contribution (a pull request) to this
+   repository: https://github.com/ferasbusiness666/flipit
+
+YOU MAY NOT, without written permission from Feras Hania:
+
+1. Copy the source code, or any part of it, into another project.
+2. Publish, share, distribute or sell modified versions of Flipit, or
+   programs built from changed code.
+3. Remove or change this license or the copyright notice.
+
+CONTRIBUTIONS
+
+By submitting a pull request, a patch or code in an issue ("a contribution"),
+you confirm that you wrote it or otherwise have the right to submit it, and you
+grant Feras Hania a perpetual, worldwide, free of charge, irrevocable license
+to use, copy, change, relicense and distribute your contribution, as part of
+Flipit or otherwise.
+
+THIRD-PARTY SOFTWARE
+
+Flipit includes third-party libraries that keep their own licenses. They are
+listed in the app's About tab, and their notices are in the third-party
+folder.
+
+NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

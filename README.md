@@ -49,3 +49,9 @@ On Linux you can run the converter tests with `cargo test`, and check the Window
 `cargo check --target x86_64-pc-windows-gnu`.
 
 GitHub Actions builds, tests and packages every push. Pushing a `v*` tag publishes a release.
+
+## License
+
+Free to use, including at work. Flipit is source-available, not open source: you can read the
+code and send pull requests, but you may not copy the code into other projects or publish
+modified versions. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md).

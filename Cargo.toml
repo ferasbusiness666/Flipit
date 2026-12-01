@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2024"
 description = "Right-click image converter for Windows"
 authors = ["Feras Hania"]
+license-file = "LICENSE"
+publish = false
 
 [dependencies]
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "ico", "tiff"] }

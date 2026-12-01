@@ -163,6 +163,7 @@ fn about(ui: &mut egui::Ui) {
     ui.heading("Flipit");
     ui.label(format!("Version {}", env!("CARGO_PKG_VERSION")));
     ui.label("Made by Feras Hania");
+    ui.label("© 2026 Feras Hania. Free to use; source-available, not open source.");
     if ui.link(GITHUB).clicked() {
         win::open_url(GITHUB);
     }

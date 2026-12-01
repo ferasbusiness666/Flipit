@@ -13,6 +13,8 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
 !include "MUI2.nsh"
+!define MUI_ICON "..\assets\flipit.ico"
+!define MUI_UNICON "..\assets\flipit.ico"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_UNPAGE_CONFIRM

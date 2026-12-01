@@ -8,8 +8,10 @@ use windows_sys::Win32::System::Console::{ATTACH_PARENT_PROCESS, AttachConsole};
 use windows_sys::Win32::UI::Shell::*;
 use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MessageBoxW, SW_SHOWNORMAL};
 
-/// AppUserModelID for toasts; `menu::register` gives it a display name.
+/// AppUserModelID for toasts; `menu::register` gives it a display name and icon.
 pub const APP_ID: &str = "Flipit";
+/// Window and toast icon. The exe icon is embedded separately by build.rs.
+pub const ICON_PNG: &[u8] = include_bytes!("../assets/flipit.png");
 
 /// NUL-terminated UTF-16 for Win32 calls.
 pub fn wide(s: impl AsRef<OsStr>) -> Vec<u16> {

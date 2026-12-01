@@ -11,7 +11,11 @@ use eframe::egui;
 /// Shows one window until it closes. False if it couldn't open (e.g. no OpenGL 2 driver in a VM).
 fn run(title: &str, size: [f32; 2], mut ui_fn: impl FnMut(&mut egui::Ui) + 'static) -> bool {
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default().with_title(title).with_inner_size(size).with_resizable(false),
+        viewport: egui::ViewportBuilder::default()
+            .with_title(title)
+            .with_inner_size(size)
+            .with_resizable(false)
+            .with_icon(eframe::icon_data::from_png_bytes(crate::win::ICON_PNG).unwrap_or_default()),
         centered: true,
         ..Default::default()
     };

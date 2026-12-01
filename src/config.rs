@@ -36,8 +36,13 @@ impl Default for Config {
 }
 
 impl Config {
+    /// %APPDATA%\Flipit
+    pub fn dir() -> PathBuf {
+        PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("Flipit")
+    }
+
     fn path() -> PathBuf {
-        PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("Flipit").join("config.toml")
+        Self::dir().join("config.toml")
     }
 
     /// Missing or unreadable file = defaults.

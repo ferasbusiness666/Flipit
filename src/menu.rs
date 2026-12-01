@@ -4,8 +4,8 @@
 
 use crate::config::Config;
 use crate::convert::Format;
-use crate::win::{APP_ID, wide};
-use std::io;
+use crate::win::{APP_ID, ICON_PNG, wide};
+use std::{fs, io};
 use std::ptr::null_mut;
 use windows_sys::Win32::Foundation::ERROR_FILE_NOT_FOUND;
 use windows_sys::Win32::System::Registry::*;
@@ -49,6 +49,11 @@ pub fn register(config: &Config) -> io::Result<()> {
         verb(&key, "More options…", &format!(r#""{exe}" --more "%1""#))?;
         set(&key, "CommandFlags", REG_DWORD, &SEPARATOR_BEFORE.to_le_bytes())?;
     }
+    // Toasts take their icon from an image file, so put one next to the settings.
+    let icon = Config::dir().join("icon.png");
+    fs::create_dir_all(Config::dir())?;
+    fs::write(&icon, ICON_PNG)?;
+    set_str(AUMID_KEY, "IconUri", &icon.display().to_string())?;
     set_str(AUMID_KEY, "DisplayName", APP_ID)
 }
 
